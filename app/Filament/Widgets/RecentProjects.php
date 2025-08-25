@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Project;
+use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 use Filament\Actions\BulkActionGroup;
@@ -12,10 +13,13 @@ use Illuminate\Database\Eloquent\Builder;
 
 class RecentProjects extends TableWidget
 {
+    use HasWidgetShield;
     protected int | string | array $columnSpan = 'full';
     protected static ?int $sort = 1;
     public function table(Table $table): Table
     {
+
+        
         return $table
             ->query(fn (): Builder => Project::query()->take(5))
             ->columns([
